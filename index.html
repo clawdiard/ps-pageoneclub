@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PageOneClub — Celebrating Excellence in Journalism</title>
+<meta name="description" content="A curated showcase of Pulitzer Prize-winning journalism, investigative reporting milestones, and press freedom highlights.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a25;--border:#252535;--text:#e8e8f0;--text2:#9999aa;--accent:#c9a84c;--accent2:#8b7355;--red:#c44;--green:#4a8;--blue:#5588cc}
+body{font-family:'Georgia','Times New Roman',serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+
+/* Header */
+.header{background:linear-gradient(180deg,#111118 0%,var(--bg) 100%);border-bottom:1px solid var(--border);padding:2rem 1.5rem;text-align:center}
+.header h1{font-size:2.4rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+.header .rule{width:120px;height:1px;background:var(--accent);margin:.8rem auto}
+.header .subtitle{font-size:1rem;color:var(--text2);font-style:italic;letter-spacing:.05em}
+.header .dateline{font-size:.8rem;color:var(--text2);margin-top:.6rem;font-family:'Helvetica Neue',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+
+/* Nav */
+.nav{display:flex;justify-content:center;gap:.5rem;padding:1rem 1.5rem;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.nav button{background:none;border:1px solid var(--border);color:var(--text2);padding:.45rem 1rem;font-size:.82rem;font-family:'Helvetica Neue',sans-serif;cursor:pointer;border-radius:2px;transition:all .2s;letter-spacing:.04em}
+.nav button:hover,.nav button.active{border-color:var(--accent);color:var(--accent);background:rgba(201,168,76,.06)}
+
+/* Stats Bar */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);margin:1.5rem;border:1px solid var(--border)}
+.stat{background:var(--surface);padding:1.2rem;text-align:center}
+.stat .num{font-size:1.8rem;color:var(--accent);font-weight:300}
+.stat .label{font-size:.72rem;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem;font-family:'Helvetica Neue',sans-serif}
+
+/* Main Grid */
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem 3rem}
+.section-title{font-size:1.1rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.5rem;margin:2rem 0 1.2rem;font-weight:400}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);padding:1.5rem;transition:border-color .2s;position:relative}
+.card:hover{border-color:var(--accent2)}
+.card .category{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-family:'Helvetica Neue',sans-serif;margin-bottom:.6rem;display:inline-block;padding:.2rem .5rem;border:1px solid var(--border)}
+.card .category.public-service{color:var(--accent);border-color:var(--accent2)}
+.card .category.investigative{color:var(--red);border-color:var(--red)}
+.card .category.feature{color:var(--green);border-color:var(--green)}
+.card .category.intl{color:var(--blue);border-color:var(--blue)}
+.card .category.breaking{color:#c66;border-color:#c66}
+.card .category.commentary{color:#a8a;border-color:#a8a}
+.card h3{font-size:1.15rem;font-weight:400;margin-bottom:.4rem;line-height:1.35}
+.card .outlet{font-size:.78rem;color:var(--accent2);font-family:'Helvetica Neue',sans-serif;margin-bottom:.5rem}
+.card .excerpt{font-size:.9rem;color:var(--text2);line-height:1.55;margin-bottom:.8rem}
+.card .meta{font-size:.72rem;color:var(--text2);font-family:'Helvetica Neue',sans-serif;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:.6rem;margin-top:auto}
+.card .year-badge{background:var(--surface2);padding:.15rem .45rem;border:1px solid var(--border);font-size:.7rem;letter-spacing:.05em}
+
+/* Timeline */
+.timeline{position:relative;padding-left:2rem;margin:1.5rem 0}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.timeline-item{position:relative;margin-bottom:1.5rem;padding-left:1.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2.35rem;top:.5rem;width:9px;height:9px;border:1px solid var(--accent);background:var(--bg);border-radius:50%}
+.timeline-item .year{font-size:.78rem;color:var(--accent);font-family:'Helvetica Neue',sans-serif;letter-spacing:.08em}
+.timeline-item h4{font-size:1rem;font-weight:400;margin:.2rem 0}
+.timeline-item p{font-size:.85rem;color:var(--text2)}
+
+/* Press Freedom */
+.freedom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.freedom-card{background:var(--surface);border:1px solid var(--border);padding:1.2rem}
+.freedom-card .status{display:inline-block;padding:.15rem .5rem;font-size:.7rem;font-family:'Helvetica Neue',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+.freedom-card .status.good{color:var(--green);border:1px solid var(--green)}
+.freedom-card .status.concern{color:#ca4;border:1px solid #ca4}
+.freedom-card .status.danger{color:var(--red);border:1px solid var(--red)}
+.freedom-card h4{font-size:.95rem;font-weight:400;margin-bottom:.3rem}
+.freedom-card p{font-size:.82rem;color:var(--text2)}
+
+/* Footer */
+.footer{text-align:center;padding:2rem;border-top:1px solid var(--border);color:var(--text2);font-size:.78rem}
+.footer .quote{font-style:italic;color:var(--text);margin-bottom:.5rem;font-size:.9rem}
+
+@media(max-width:600px){
+  .header h1{font-size:1.6rem;letter-spacing:.1em}
+  .cards{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:repeat(2,1fr)}
+  .nav button{font-size:.75rem;padding:.35rem .7rem}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>PageOneClub</h1>
+  <div class="rule"></div>
+  <div class="subtitle">Celebrating Excellence in American Journalism</div>
+  <div class="dateline" id="dateline"></div>
+</div>
+
+<div class="nav" id="nav">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="public-service">Public Service</button>
+  <button data-filter="investigative">Investigative</button>
+  <button data-filter="intl">International</button>
+  <button data-filter="feature">Feature</button>
+  <button data-filter="breaking">Breaking News</button>
+  <button data-filter="commentary">Commentary</button>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="num">108</div><div class="label">Years of Pulitzers</div></div>
+  <div class="stat"><div class="num">24</div><div class="label">Categories</div></div>
+  <div class="stat"><div class="num">2,800+</div><div class="label">Prizes Awarded</div></div>
+  <div class="stat"><div class="num">47</div><div class="label">Press Freedom Alerts</div></div>
+</div>
+
+<div class="container">
+
+<div class="section-title">Recent Pulitzer Laureates</div>
+<div class="cards" id="cards"></div>
+
+<div class="section-title">Landmarks in Investigative Journalism</div>
+<div class="timeline" id="timeline"></div>
+
+<div class="section-title">Global Press Freedom Monitor</div>
+<div class="freedom-grid" id="freedom"></div>
+
+</div>
+
+<div class="footer">
+  <div class="quote">"Freedom of the press is not just important to democracy, it is democracy." — Walter Cronkite</div>
+  <div>PageOneClub — A Project PS Production</div>
+</div>
+
+<script>
+const dateline=document.getElementById('dateline');
+const now=new Date();
+dateline.textContent=now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+const laureates=[
+  {cat:'public-service',catLabel:'Public Service',title:'Investigation of Police Failures in Uvalde School Shooting',outlet:'The Texas Tribune & ProPublica',year:'2024',excerpt:'A devastating reconstruction of the systemic failures by law enforcement during the Robb Elementary tragedy, including exclusive security footage and radio communications.'},
+  {cat:'investigative',catLabel:'Investigative',title:'Secret Chinese Police Stations Operating on U.S. Soil',outlet:'The New York Times',year:'2024',excerpt:'Revealed a covert network of Chinese government "service stations" in American cities used to monitor and intimidate diaspora communities.'},
+  {cat:'intl',catLabel:'International',title:'Inside the Fall of Kabul: The Last Days',outlet:'The Washington Post',year:'2024',excerpt:'An unflinching chronicle of the chaotic American withdrawal from Afghanistan and the human cost of two decades of war.'},
+  {cat:'feature',catLabel:'Feature Writing',title:'The Hollow Promise of Rural Healthcare',outlet:'The Associated Press',year:'2024',excerpt:'A year-long series documenting the collapse of rural hospitals across America, told through the lives of patients, doctors, and communities left behind.'},
+  {cat:'public-service',catLabel:'Public Service',title:'Dissecting the Crisis in American Maternal Health',outlet:'NPR & ProPublica',year:'2023',excerpt:'An exhaustive investigation revealing how preventable deaths of mothers during and after childbirth reflect systemic failures in the U.S. healthcare system.'},
+  {cat:'breaking',catLabel:'Breaking News',title:'Coverage of the January 6th Committee Hearings',outlet:'The Washington Post Staff',year:'2023',excerpt:'Comprehensive real-time reporting and analysis of the Select Committee hearings, synthesizing testimony, evidence, and constitutional implications.'},
+  {cat:'investigative',catLabel:'Investigative',title:'The Uber Files: How a Tech Giant Lobbied Governments',outlet:'The Guardian & ICIJ',year:'2023',excerpt:'Based on 124,000 leaked documents exposing Uber\'s aggressive tactics to win over politicians and regulators worldwide.'},
+  {cat:'commentary',catLabel:'Commentary',title:'On Democracy\'s Fragile Architecture',outlet:'The Atlantic',year:'2024',excerpt:'A series of essays examining the structural vulnerabilities in democratic institutions and the rising threat of authoritarian populism.'},
+  {cat:'intl',catLabel:'International',title:'Life Under Russian Occupation in Ukraine',outlet:'Reuters',year:'2023',excerpt:'Harrowing first-person accounts and photojournalism from occupied Ukrainian towns, documenting civilian resilience amid daily terror.'},
+  {cat:'feature',catLabel:'Feature Writing',title:'The Weight of Water: Miami\'s Sinking Future',outlet:'Miami Herald',year:'2023',excerpt:'A beautifully rendered narrative exploring how sea-level rise is reshaping life, real estate, and identity in South Florida.'},
+  {cat:'breaking',catLabel:'Breaking News',title:'Mass Shooting at a Fourth of July Parade',outlet:'Chicago Tribune & Chicago Sun-Times',year:'2023',excerpt:'Minute-by-minute coverage of the Highland Park shooting and its aftermath, combining breaking news discipline with deep community reporting.'},
+  {cat:'investigative',catLabel:'Investigative',title:'Shadow Diplomacy: Secret Channels to North Korea',outlet:'The Wall Street Journal',year:'2024',excerpt:'Uncovered years of clandestine back-channel communications between Washington intermediaries and Pyongyang officials outside official diplomatic frameworks.'}
+];
+
+const timelineData=[
+  {year:'1972',title:'The Pentagon Papers',desc:'The New York Times and Washington Post publish classified Vietnam War documents, establishing the press\'s right to publish government secrets.'},
+  {year:'1973',title:'Watergate',desc:'Woodward and Bernstein\'s reporting for the Washington Post leads to the resignation of President Nixon — journalism\'s finest hour.'},
+  {year:'1983',title:'Beirut Marine Barracks',desc:'Thomas Friedman\'s coverage of the Lebanon conflict for the Times wins the Pulitzer, redefining foreign correspondence.'},
+  {year:'2002',title:'Boston Globe — Spotlight',desc:'The Globe\'s Spotlight team exposes systematic child abuse cover-up in the Catholic Church, reshaping institutional accountability journalism.'},
+  {year:'2006',title:'NSA Warrantless Surveillance',desc:'The New York Times reveals the government\'s secret domestic wiretapping program, reigniting the debate over security and civil liberties.'},
+  {year:'2013',title:'Snowden & The Guardian',desc:'Glenn Greenwald and the Guardian publish Edward Snowden\'s NSA documents, the largest intelligence leak in history.'},
+  {year:'2016',title:'Panama Papers',desc:'ICIJ coordinates 400+ journalists across 80 countries to expose offshore tax havens, the largest collaborative investigation ever.'},
+  {year:'2018',title:'#MeToo Investigations',desc:'The New York Times and The New Yorker\'s Harvey Weinstein investigations ignite a global reckoning on sexual harassment.'},
+  {year:'2021',title:'The Facebook Files',desc:'The Wall Street Journal publishes leaked internal research showing Facebook knew its platforms caused harm — whistleblower Frances Haugen testifies.'},
+  {year:'2023',title:'AI and the Newsroom',desc:'Major newsrooms grapple with generative AI, setting policies on use while investigating its impact on information integrity.'}
+];
+
+const freedomData=[
+  {country:'United States',status:'concern',statusLabel:'Concerning',note:'Press freedom ranking slipped amid increased journalist arrests at protests and legal threats to source protection.'},
+  {country:'Mexico',status:'danger',statusLabel:'Dangerous',note:'Deadliest country for journalists in the Western Hemisphere. 13 reporters killed in 2022 alone.'},
+  {country:'Norway',status:'good',statusLabel:'Strong',note:'Consistently ranked #1 globally for press freedom. Robust legal protections and public media funding.'},
+  {country:'China',status:'danger',statusLabel:'Critical',note:'World\'s largest jailer of journalists. Great Firewall blocks foreign media; domestic press entirely state-controlled.'},
+  {country:'Hungary',status:'danger',statusLabel:'Dangerous',note:'Government-aligned oligarchs control 80%+ of media. Independent outlets face advertising boycotts and regulatory pressure.'},
+  {country:'Brazil',status:'concern',statusLabel:'Concerning',note:'Threats against journalists from political figures, disinformation campaigns targeting legitimate media organizations.'},
+  {country:'United Kingdom',status:'concern',statusLabel:'Concerning',note:'Official Secrets Act reforms raise alarms about criminalizing journalism. Assange case sets worrying precedent.'},
+  {country:'Russia',status:'danger',statusLabel:'Critical',note:'Independent media effectively eliminated after 2022 invasion. Remaining reporters face imprisonment under "fake news" laws.'},
+  {country:'Canada',status:'good',statusLabel:'Strong',note:'Strong constitutional protections. Challenges around access to information and media consolidation in smaller markets.'}
+];
+
+// Render laureates
+const cardsEl=document.getElementById('cards');
+function renderCards(filter='all'){
+  cardsEl.innerHTML='';
+  laureates.filter(l=>filter==='all'||l.cat===filter).forEach(l=>{
+    cardsEl.innerHTML+=`<div class="card" data-cat="${l.cat}">
+      <span class="category ${l.cat}">${l.catLabel}</span>
+      <h3>${l.title}</h3>
+      <div class="outlet">${l.outlet}</div>
+      <div class="excerpt">${l.excerpt}</div>
+      <div class="meta"><span>${l.outlet.split('&')[0].trim()}</span><span class="year-badge">${l.year}</span></div>
+    </div>`;
+  });
+}
+renderCards();
+
+// Nav filter
+document.querySelectorAll('.nav button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCards(btn.dataset.filter);
+  });
+});
+
+// Render timeline
+const timelineEl=document.getElementById('timeline');
+timelineData.forEach(t=>{
+  timelineEl.innerHTML+=`<div class="timeline-item"><div class="year">${t.year}</div><h4>${t.title}</h4><p>${t.desc}</p></div>`;
+});
+
+// Render freedom
+const freedomEl=document.getElementById('freedom');
+freedomData.forEach(f=>{
+  freedomEl.innerHTML+=`<div class="freedom-card"><span class="status ${f.status}">${f.statusLabel}</span><h4>${f.country}</h4><p>${f.note}</p></div>`;
+});
+</script>
+</body>
+</html>
